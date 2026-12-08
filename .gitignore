@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Data folders (anywhere)
+**data**/
+
+# Library
+library/
+
+# Text files
+*.txt
+.env

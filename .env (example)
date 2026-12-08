@@ -1,0 +1,58 @@
+# --- Server ---
+PORT=9093
+HOST=0.0.0.0
+# Set to 1 only if running behind a reverse proxy (nginx etc.)
+TRUST_PROXY=0
+
+# --- Storage (backend only, users never see these paths) ---
+# Relative paths are resolved from the app folder
+DATA_DIR=./data
+
+# Optional: one or more folders the server watches for books (leave empty to disable)
+# Use PUBLIC_FOLDER, PUBLIC_FOLDER2, PUBLIC_FOLDER3, ... (any number)
+# NOTE: do not point this at the app's own public/ web folder (see note below)
+PUBLIC_FOLDER=
+PUBLIC_FOLDER2=
+PUBLIC_FOLDER3=
+
+# --- Uploads ---
+# Max size of a single uploaded file, in MB
+MAX_UPLOAD_MB=500
+# Per-user storage quota in MB (0 = unlimited)
+USER_QUOTA_MB=0
+
+# --- Accounts ---
+# open = anyone can register, closed = registration disabled
+REGISTRATION=open
+
+# How many days a login stays valid
+SESSION_DAYS=10
+# Max login/register attempts per IP per 15 minutes
+AUTH_RATE_LIMIT=10
+
+# --- Admin (REQUIRED — the server refuses to start without both) ---
+# This is the only admin account. It is created on first start.
+# Changing ADMIN_PASSWORD here and restarting updates it and signs the admin out everywhere.
+# The admin password cannot be changed from the web UI.
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=
+
+# --- Gemini identify (optional) ---
+# Leave the key empty to disable the Identify buttons; everything else still works.
+GEMINI_API_KEY=
+
+# Check the current model names in Google's docs; this default is a fast, cheap model.
+GEMINI_MODEL=gemini-3.1-flash-lite
+
+# true = Google Search grounding (better for obscure titles, less reliable JSON)
+GEMINI_GROUNDING=false
+
+# Optional tuning (defaults shown)
+GEMINI_TIMEOUT_MS=60000
+GEMINI_BATCH_SIZE=60
+GEMINI_RATE_LIMIT=5
+
+# --- Features ---
+# Use Calibre's ebook-convert as a fallback for broken MOBI/AZW3 (must be installed)
+ENABLE_CALIBRE_FALLBACK=true
+ENABLE_OPDS=true
